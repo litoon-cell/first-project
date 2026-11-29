@@ -8,10 +8,10 @@
 </head>
 <body>
     <nav class="navbar">
-        <a href="#" class="logo">LITOON<span>.</span></a>
+        <button id="themeToggle">☀️</button>
 
         <div class="nav-links">
-            <a href="#home">Home</a>
+           <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
@@ -19,10 +19,20 @@
         </div>
     </nav>
 
-    <main id="home">
-        <h1>Hey, I'm Litoon 👋</h1>
-        <p>Welcome to my Tech Journey.</p>
-        <button onclick="showMessage()">Explore My Journey</button>
+    <main id="home" class="hero">
+        <div class="hero-content">
+            <p class="hero-tag">WELCOME TO MY PORTFOLIO</p>
+            <h1>Hi, I'm <span>Litoon</span></h1>
+            <h2><span id="typing-text"></span></h2>
+            <p class="hero-description">
+                I love exploring technology, learning new skills,
+                and building creative things for the web.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="hero-primary">View My Projects</a>
+                <a href="#contact" class="hero-secondary">Contact Me</a>
+            </div>
+        </div>
     </main>
 
     <section id="about" class="section">
@@ -55,20 +65,27 @@
                 <p>Something amazing is coming soon!</p>
             </div>
         </div>
-    </section>
+    </section><section id="contact" class="section">
+    <h2>Contact Me</h2>
+    <p>Have a question? Send me a message!</p>
 
-    <section id="contact" class="section">
-        <h2>Contact Me</h2>
-        <p>Interested in working together or have a question?</p>
-        <a class="contact-button" href="mailto:hello@example.com">
-            Say Hello
-        </a>
-    </section>
+    <form id="contactForm" class="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
 
-    <footer>
-        <p>© 2026 Litoon. Built with passion.</p>
-    </footer>
+    <p id="formMessage"></p>
+</section>
 
-    <script src="script.js"></script>
+<footer>
+    <p>© 2026 Litoon. Built with passion.</p>
+</footer>
+
+<button id="backToTop" title="Back to Top">↑</button>
+
+<script src="script.js"></script>
 </body>
 </html>
+

@@ -245,3 +245,364 @@ html {
     }
 }
 
+
+/* Professional Hero Section */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background:
+        radial-gradient(circle at top, #142b49 0%, #080d18 55%);
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-tag {
+    color: #38bdf8;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 85px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero h2 {
+    color: #cbd5e1;
+    font-size: clamp(22px, 4vw, 32px);
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    max-width: 600px;
+    margin: 0 auto 35px;
+    color: #94a3b8;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-buttons a {
+    padding: 15px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-primary {
+    background: #0284c7;
+    color: white;
+}
+
+.hero-secondary {
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+}
+
+.hero-buttons a:hover {
+    transform: translateY(-4px);
+}
+
+
+/* Glowing Effects */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 span {
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+}
+
+.hero-primary {
+    box-shadow: 0 0 20px rgba(2, 132, 199, 0.3);
+}
+
+.hero-primary:hover {
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+}
+
+.hero-secondary:hover {
+    background: rgba(56, 189, 248, 0.1);
+}
+
+
+/* Animated Background Glow */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: rgba(14, 165, 233, 0.12);
+    filter: blur(100px);
+    border-radius: 50%;
+    top: 10%;
+    left: 10%;
+    animation: glowMove 6s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove {
+    from {
+        transform: translate(0, 0);
+    }
+    to {
+        transform: translate(120px, 80px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before {
+        animation: none;
+    }
+}
+
+
+/* Scroll Animation */
+.section.reveal-ready {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section.reveal-ready {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+/* Sticky Navbar */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8, 13, 24, 0.95);
+    backdrop-filter: blur(12px);
+}
+
+/* Navbar Shadow */
+.navbar {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Premium Project Cards */
+.project-card {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.project-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 12px 35px rgba(56, 189, 248, 0.15);
+}
+
+.skill-card {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Back To Top Button */
+#backToTop {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #0284c7;
+    color: white;
+    font-size: 26px;
+    border: none;
+    cursor: pointer;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+    transition: 0.3s;
+}
+
+#backToTop:hover {
+    background: #38bdf8;
+    transform: translateY(-5px);
+}
+
+
+/* Theme Toggle Button */
+#themeToggle {
+    background: #111c30;
+    color: white;
+    border: 1px solid #38bdf8;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#themeToggle:hover {
+    transform: rotate(20deg);
+    background: #1e3a5f;
+}
+
+
+/* Light Theme */
+body.light-mode {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+body.light-mode .navbar,
+body.light-mode footer {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+body.light-mode .nav-links a,
+body.light-mode .logo,
+body.light-mode footer p {
+    color: #334155;
+}
+
+body.light-mode .hero {
+    background: radial-gradient(circle at top, #dbeafe, #f1f5f9 65%);
+}
+
+body.light-mode .hero h2,
+body.light-mode .hero-description,
+body.light-mode .section p {
+    color: #475569;
+}
+
+body.light-mode .project-card,
+body.light-mode .skill-card {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+body.light-mode .skill-card {
+    color: #0284c7;
+}
+
+body.light-mode #themeToggle {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+
+/* Contact Form Design */
+.contact-form {
+    max-width: 550px;
+    margin: 35px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 16px;
+    background: #111c30;
+    color: white;
+    border: 1px solid #1e3a5f;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #38bdf8;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    padding: 15px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+body.light-mode .contact-form input,
+body.light-mode .contact-form textarea {
+    background: white;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+
+/* Improved Mobile Responsive Design */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 15px 5%;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 75vh;
+        padding: 40px 15px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .contact-form {
+        width: 100%;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        font-size: 16px;
+    }
+}
+
