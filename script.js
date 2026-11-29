@@ -76,13 +76,18 @@ if (backToTop) {
 
 /* Dark and Light Mode Toggle */
 const themeToggle = document.getElementById("themeToggle");
-
 if (themeToggle) {
     themeToggle.addEventListener("click", () => {
         document.body.classList.toggle("light-mode");
 
-        themeToggle.textContent =
-            document.body.classList.contains("light-mode") ? "🌙" : "☀️";
+        const isLight = document.body.classList.contains("light-mode");
+
+        themeToggle.textContent = isLight ? "🌙" : "☀️";
+
+        localStorage.setItem(
+            "portfolio-theme",
+            isLight ? "light" : "dark"
+        );
     });
 }
 
@@ -101,4 +106,64 @@ if (contactForm) {
         contactForm.reset();
     });
 }
+/* Save Theme Preference */
+const savedTheme = localStorage.getItem("portfolio-theme");
 
+if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
+    themeToggle.textContent = "🌙";
+
+}/* Active Navbar Link */
+const navLinks = document.querySelectorAll(".nav-links a");
+const pageSections = document.querySelectorAll("main[id], section[id]");
+
+window.addEventListener("scroll", () => {
+    let currentSection = "";
+
+    pageSections.forEach((section) => {
+        if (window.scrollY >= section.offsetTop - 150) {
+            currentSection = section.getAttribute("id");
+        }
+    });
+
+    navLinks.forEach((link) => {
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + currentSection
+        );
+    });
+});
+
+/* Mobile Menu Toggle */
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.querySelector(".nav-links");
+
+if (menuToggle && navMenu) {
+    menuToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("menu-open");
+    });
+}
+
+
+/* Close Mobile Menu After Clicking a Link */
+navMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+        navMenu.classList.remove("menu-open");
+    });
+});
+
+
+/* Hide Page Loader */
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        const pageLoader = document.getElementById("pageLoader");
+
+        if (pageLoader) {
+            pageLoader.classList.add("hidden");
+
+            setTimeout(() => {
+                pageLoader.style.display = "none";
+            }, 500);
+        }
+    }, 2000);
+});
