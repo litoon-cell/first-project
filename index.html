@@ -7,13 +7,21 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="themeWelcome" class="theme-welcome">
+    <div class="theme-welcome-card">
+        <h2>Welcome to Litoon</h2>
+        <p>Choose your preferred theme</p>
+        <button id="chooseDark">🌙 Dark Mode</button>
+        <button id="chooseLight">☀️ Light Mode</button>
+    </div>
+</div>
     <div id="pageLoader"><div class="loader-spinner"></div><p>Loading...</p></div>
     <nav class="navbar">
         <a href="#home" class="logo">LITOON<span>.</span></a>
-        <button id="themeToggle">☀️</button>
         <button id="menuToggle" aria-label="Toggle Menu">☰</button>
 
         <div class="nav-links">
+            <button id="themeToggle" class="theme-menu-button" aria-label="Change theme">☀️</button>
            <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>

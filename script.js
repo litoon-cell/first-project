@@ -106,14 +106,33 @@ if (contactForm) {
         contactForm.reset();
     });
 }
-/* Save Theme Preference */
+/* First Visit Theme Selection */
 const savedTheme = localStorage.getItem("portfolio-theme");
+const themeWelcome = document.getElementById("themeWelcome");
 
-if (savedTheme === "light") {
-    document.body.classList.add("light-mode");
-    themeToggle.textContent = "🌙";
+function setPortfolioTheme(theme) {
+    const isLight = theme === "light";
+    document.body.classList.toggle("light-mode", isLight);
+    if (themeToggle) {
+        themeToggle.textContent = isLight ? "🌙" : "☀️";
+    }
+    localStorage.setItem("portfolio-theme", theme);
+    if (themeWelcome) themeWelcome.classList.remove("show");
+}
 
-}/* Active Navbar Link */
+if (savedTheme === "light" || savedTheme === "dark") {
+    setPortfolioTheme(savedTheme);
+} else if (themeWelcome) {
+    themeWelcome.classList.add("show");
+}
+
+document.getElementById("chooseDark")?.addEventListener("click", () => {
+    setPortfolioTheme("dark");
+});
+
+document.getElementById("chooseLight")?.addEventListener("click", () => {
+    setPortfolioTheme("light");
+});/* Active Navbar Link */
 const navLinks = document.querySelectorAll(".nav-links a");
 const pageSections = document.querySelectorAll("main[id], section[id]");
 
