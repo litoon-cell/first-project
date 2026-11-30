@@ -786,3 +786,40 @@ body.light-mode::before {
     opacity: 0.15;
 }
 
+
+/* Download CV Button */
+.hero-buttons a {
+    display: inline-block;
+    text-decoration: none;
+    margin: 8px;
+    transition: 0.3s ease;
+}
+
+.hero-buttons a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+}
+
+
+/* Project Links */
+.project-links {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.project-links a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.project-links a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(56, 189, 248, 0.25);
+}
+
