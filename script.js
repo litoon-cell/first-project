@@ -96,16 +96,6 @@ if (themeToggle) {
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
 
-if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-
-        formMessage.textContent = "Thank you! Your message has been received.";
-        formMessage.style.color = "#38bdf8";
-
-        contactForm.reset();
-    });
-}
 /* First Visit Theme Selection */
 const savedTheme = localStorage.getItem("portfolio-theme");
 const themeWelcome = document.getElementById("themeWelcome");
@@ -186,3 +176,10 @@ window.addEventListener("load", () => {
         }
     }, 2000);
 });
+
+if (contactForm && formMessage) {
+    contactForm.addEventListener("submit", () => {
+        formMessage.textContent = "Sending your message...";
+    });
+}
+}
